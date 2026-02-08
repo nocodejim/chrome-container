@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  chrome:
+    image: browserless/chrome:latest
+    container_name: antigravity-chrome
+    ports:
+      - "9222:9222" # Remote debugging port
+      - "3001:3000" # Browserless debugger UI
+    environment:
+      - MAX_CONCURRENT_SESSIONS=10
+      - CONNECTION_TIMEOUT=300000
+    restart: always
